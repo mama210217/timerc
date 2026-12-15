@@ -301,13 +301,13 @@
     } else if (state.runState === 'paused') {
       state.deadline = Date.now() + state.remainingMs;
       state.runState = 'running';
-      setStatus('计时中 · 专注面试', 'running');
+      setStatus('计时中 · 专注述职', 'running');
       requestWakeLock();
     } else {
       if (!applySettings()) return;
       state.deadline = Date.now() + state.totalMs;
       state.runState = 'running';
-      setStatus('计时中 · 专注面试', 'running');
+      setStatus('计时中 · 专注述职', 'running');
       requestWakeLock();
     }
     updateUI();
@@ -340,7 +340,7 @@
         playRings(item.times, state.soundType);
         if (item.seconds === 0) {
           endRung = true;
-          setStatus('时间到！面试结束', 'finished');
+          setStatus('时间到！述职结束', 'finished');
         } else {
           setStatus(`提醒：剩余 ${formatTime(item.seconds * 1000)} · ${item.times} 下`, 'alert');
         }
@@ -351,7 +351,7 @@
       state.remainingMs = 0;
       state.runState = 'finished';
       if (!endRung) playRings(DEFAULT_RING_TIMES, state.soundType);
-      setStatus('时间到！面试结束', 'finished');
+      setStatus('时间到！述职结束', 'finished');
       releaseWakeLock();
     }
     updateUI();
